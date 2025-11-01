@@ -1,14 +1,14 @@
-# Custom Mediator
+﻿# Custom Mediator
 
 A small in-project mediator implementation for .NET8 (C#12) that decouples command senders from handlers using dependency injection and a simple request/response pattern.
 
 ## Overview
 
-- `IMediator` � interface exposing `Task<TOut> Send<TOut>(ICommand<TOut> command)`.
-- `ICommand<TOut>` � marker/request interface representing a command returning `TOut`.
-- `ICommandHandler<TCommand, TOut>` � handler interface implementing `HandleAsync` for a command type.
-- `Mediator` � resolves the appropriate handler from `IServiceProvider` and invokes `HandleAsync` via reflection.
-- `MediatorExtensions.AddMediator(Assembly)` � scans an assembly for implementations of `ICommandHandler<,>` and registers them as scoped services, then registers the mediator.
+- `IMediator` — interface exposing `Task<TOut> Send<TOut>(ICommand<TOut> command)`.
+- `ICommand<TOut>` — marker/request interface representing a command returning `TOut`.
+- `ICommandHandler<TCommand, TOut>` — handler interface implementing `HandleAsync` for a command type.
+- `Mediator` — resolves the appropriate handler from `IServiceProvider` and invokes `HandleAsync` via reflection.
+- `MediatorExtensions.AddMediator(Assembly)` — scans an assembly for implementations of `ICommandHandler<,>` and registers them as scoped services, then registers the mediator.
 
 ## Usage
 
@@ -44,10 +44,10 @@ var result = await mediator.Send(new TestCommand("World")); // "Hello, World"
 
 ---
 
-## Ti?ng Vi?t (ng?n)
+## Tiếng Việt (ngắn)
 
-M� t? ng?n g?n: m?t mediator thu?n tu� trong project ?? t�ch r?i ng??i g?i l?nh v� handler b?ng DI.
+Mô tả ngắn gọn: một mediator thuần tuý trong project để tách rời người gửi lệnh và handler bằng DI.
 
-C�ch d�ng: ??ng k� b?ng `services.AddMediator(assembly)`, ??nh ngh?a `ICommand<T>` v� `ICommandHandler<T, TOut>` r?i g?i `mediator.Send(command)`.
+Cách dùng: đăng ký bằng `services.AddMediator(assembly)`, định nghĩa `ICommand<T>` và `ICommandHandler<T, TOut>` rồi gọi `mediator.Send(command)`.
 
-L?u �: mediator hi?n d�ng reflection ?? g?i handler; c�n nh?c t?i ?u n?u c?n throughput cao h?n.
+Lưu ý: mediator hiện dùng reflection để gọi handler; cân nhắc tối ưu nếu cần throughput cao hơn.
