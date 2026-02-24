@@ -10,13 +10,13 @@ namespace CustomMediator
 
         public Task<TOutput> SendAsync<TOutput>(IRequest<TOutput> request)
         {
-            var commandType = request.GetType();
-            var handlerType = typeof(IRequestHandler<,>).MakeGenericType(commandType, typeof(TOutput));
+            var requestType = request.GetType();
+            var handlerType = typeof(IRequestHandler<,>).MakeGenericType(requestType, typeof(TOutput));
             var handler = _serviceProvider.GetService(handlerType);
 
             if (handler == null)
             {
-                throw new InvalidOperationException($"No handler registered for {commandType.Name}");
+                throw new InvalidOperationException($"No handler registered for {requestType.Name}");
             }
 
             var method = handlerType.GetMethod(nameof(IRequestHandler<IRequest<TOutput>, TOutput>.HandleAsync));
