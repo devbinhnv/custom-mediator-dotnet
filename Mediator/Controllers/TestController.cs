@@ -15,10 +15,13 @@ namespace CustomMediator.Controllers
         }
 
         [HttpPost("test")]
-        public async Task<ActionResult<string>> Test([FromBody] TestCommand command)
+        public async Task<ActionResult<string>> Test([FromBody] TestCommandNoReturn command)
         {
-            var result = await _mediator.SendAsync(command);
-            return Ok(result);
+            //var result = await _mediator.SendAsync(command);
+            await _mediator.SendAsync(command);
+
+            //return Ok(result);
+            return Ok();
         }
     }
 }
