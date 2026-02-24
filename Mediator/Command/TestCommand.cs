@@ -2,7 +2,7 @@
 
 namespace Mediator.Command;
 
-public class TestCommand : ICommand<string>
+public class TestCommand : IRequest<string>
 {
     public int Index { get; set; }
 
@@ -11,9 +11,9 @@ public class TestCommand : ICommand<string>
     public int Age { get; set; }
 }
 
-public class TestCommandhandler : ICommandHandler<TestCommand, string>
+public class TestCommandhandler : IRequestHandler<TestCommand, string>
 {
-    Task<string> ICommandHandler<TestCommand, string>.HandleAsync(TestCommand command)
+    Task<string> IRequestHandler<TestCommand, string>.HandleAsync(TestCommand command)
     {
         return Task.FromResult($"{command.Index}-{command.Name}-{command.Age}");
     }

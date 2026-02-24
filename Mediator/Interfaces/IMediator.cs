@@ -4,6 +4,6 @@ namespace Mediator.Interfaces
 {
     public interface IMediator
     {
-        Task<TOut> Send<TOut>(ICommand<TOut> command);
+        Task<TOutput> SendAsync<TOutput>(IRequest<TOutput> command);
     }
 }
